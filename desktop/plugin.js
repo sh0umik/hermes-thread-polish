@@ -6,14 +6,14 @@
  *
  * desktop/plugin.js is generated from this file and desktop/skin.css by `node scripts/build.mjs`.
  */
-import { atom, useValue, Switch } from '@hermes/plugin-sdk'
+import { atom, useValue, Switch, host, profileColor } from '@hermes/plugin-sdk'
 import { jsx, jsxs } from 'react/jsx-runtime'
 
 const ID = 'thread-polish'
-const VERSION = "0.1.0"
+const VERSION = "0.2.0"
 const CSS = "/* Thread Polish v0.1. Every rule is scoped under html[data-thread-polish]: with the switch off nothing here applies. */\nhtml[data-thread-polish] {\n  --tp-accent: var(--ui-blue, #2563eb);\n  --tp-on-accent: #fff;\n  --tp-pill-bg: color-mix(in srgb, var(--foreground, #e6edf3) 5%, transparent);\n  --tp-pill-bg-hover: color-mix(in srgb, var(--foreground, #e6edf3) 9%, transparent);\n  --tp-stroke: color-mix(in srgb, var(--foreground, #e6edf3) 13%, transparent);\n  --tp-text-dim: var(--ui-text-tertiary, color-mix(in srgb, var(--foreground) 55%, transparent));\n  --tp-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);\n  --tp-ico-think: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'/%3E%3Cpath d='M19 17l.7 1.8 1.8.7-1.8.7L19 22l-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E\");\n  --tp-ico-term: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l3 3-3 3'/%3E%3Cpath d='M13 15h3'/%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3C/svg%3E\");\n}\n\n/* ---------- reading size ---------- */\nhtml[data-thread-polish] [data-slot=aui_thread-content] {\n  --conversation-text-font-size: 15px;\n  --dt-line-height: 1.62;\n}\nhtml[data-thread-polish][data-tp-density=compact] [data-slot=aui_thread-content] {\n  --conversation-text-font-size: 14px;\n  --dt-line-height: 1.5;\n}\n\n/* ---------- your messages: right-aligned accent bubble, time underneath ---------- */\nhtml[data-thread-polish] [data-slot=aui_user-message-root] {\n  position: relative !important;\n  top: auto !important;\n  background: transparent !important;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] [data-slot=popover-anchor] {\n  display: flex;\n  flex-direction: column;\n  align-items: flex-end;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] .sticky-human-clamp {\n  max-height: none !important;\n  -webkit-mask-image: none !important;\n  mask-image: none !important;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] .composer-human-message {\n  width: fit-content !important;\n  max-width: min(80%, 620px) !important;\n  max-height: none !important;\n  overflow: visible !important;\n  margin-left: auto;\n  padding: 10px 15px !important;\n  border: 0 !important;\n  border-radius: 20px 20px 6px 20px !important;\n  background: var(--tp-accent) !important;\n  color: var(--tp-on-accent) !important;\n  box-shadow: 0 6px 18px -10px color-mix(in srgb, var(--tp-accent) 80%, transparent);\n  -webkit-backdrop-filter: none !important;\n  backdrop-filter: none !important;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] .composer-human-message * { color: inherit; }\nhtml[data-thread-polish] [data-slot=aui_user-message-root] .composer-human-message code,\nhtml[data-thread-polish] [data-slot=aui_user-message-root] [data-slot=aui_user-inline-code] {\n  background: color-mix(in srgb, #fff 20%, transparent) !important;\n  color: var(--tp-on-accent) !important;\n  border-radius: 6px;\n  padding: 0 5px;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] [data-slot=aui_user-bubble-tail] {\n  position: static !important;\n  opacity: 1 !important;\n  background: transparent !important;\n  margin-top: 4px;\n  padding: 0 2px !important;\n}\nhtml[data-thread-polish] [data-slot=aui_user-message-root] [data-slot=aui_user-bubble-tail] time { color: var(--tp-text-dim); }\n\n/* ---------- the bot's answer: no box, comfortable text ---------- */\nhtml[data-thread-polish] [data-slot=aui_assistant-message-content] .aui-md a {\n  color: var(--ui-accent, var(--tp-accent)) !important;\n  text-decoration: underline;\n  text-underline-offset: 3px;\n  text-decoration-thickness: 1px;\n}\nhtml[data-thread-polish] [data-slot=aui_assistant-message-content] .aui-md :not(pre) > code {\n  background: var(--ui-inline-code-background, var(--tp-pill-bg)) !important;\n  border: 1px solid var(--tp-stroke);\n  border-radius: 6px;\n  padding: 1px 6px;\n  font-size: .88em;\n}\nhtml[data-thread-polish] [data-slot=aui_assistant-message-content] .aui-md pre {\n  border-radius: 12px !important;\n  border: 1px solid var(--tp-stroke);\n}\nhtml[data-thread-polish] [data-slot=aui_assistant-message-content] .aui-md li + li { margin-top: .3em; }\n/* Copy / More stay visible (phones have no hover), quiet until pointed at */\nhtml[data-thread-polish] [data-slot=aui_msg-actions] {\n  opacity: .55 !important;\n  pointer-events: auto !important;\n  transition: opacity .15s;\n}\nhtml[data-thread-polish] [data-slot=aui_msg-actions]:hover { opacity: 1 !important; }\n\n/* ---------- \"Thought\", \"Worked for …\", tool groups: rounded pills ---------- */\nhtml[data-thread-polish] [data-slot=aui_thinking-disclosure] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle],\nhtml[data-thread-polish] [data-slot=aui_turn-work-summary] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle] {\n  display: inline-flex !important;\n  align-items: center !important;\n  gap: 7px !important;\n  padding: 5px 12px 5px 10px !important;\n  border: 1px solid var(--tp-stroke);\n  border-radius: 999px;\n  background: var(--tp-pill-bg);\n  color: var(--ui-text-secondary, inherit) !important;\n  transition: background .15s;\n}\nhtml[data-thread-polish] [data-slot=aui_thinking-disclosure] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle]:hover,\nhtml[data-thread-polish] [data-slot=aui_turn-work-summary] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle]:hover { background: var(--tp-pill-bg-hover); }\nhtml[data-thread-polish] [data-slot=aui_thinking-disclosure] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle]::before,\nhtml[data-thread-polish] [data-slot=aui_turn-work-summary] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle]::before {\n  content: \"\";\n  flex: none;\n  width: 14px;\n  height: 14px;\n  background: currentColor;\n  -webkit-mask: var(--tp-ico-think) center / contain no-repeat;\n  mask: var(--tp-ico-think) center / contain no-repeat;\n}\nhtml[data-thread-polish] [data-slot=aui_turn-work-summary] > [data-slot=disclosure-row] > [data-slot=disclosure-row-toggle]::before {\n  -webkit-mask-image: var(--tp-ico-term);\n  mask-image: var(--tp-ico-term);\n}\n/* closed \"Thought\" pill shows just its label, like \"Reasoning ›\" */\nhtml[data-thread-polish] [data-slot=aui_thinking-disclosure] [aria-expanded=false] [data-slot=aui_thinking-snippet] { display: none !important; }\nhtml[data-thread-polish] [data-slot=aui_thinking-disclosure] { margin: 2px 0 6px; }\n\n/* ---------- each tool call: a card with the command in mono ---------- */\nhtml[data-thread-polish] [data-tool-row] {\n  border: 1px solid var(--tp-stroke);\n  border-radius: 12px;\n  background: var(--tp-pill-bg);\n  padding: 6px 10px;\n}\nhtml[data-thread-polish] [data-tool-steps] { gap: 6px !important; }\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-glyph] {\n  width: 22px !important;\n  height: 22px !important;\n  border-radius: 7px;\n  background: color-mix(in srgb, var(--tp-accent) 16%, transparent);\n  color: var(--ui-accent, var(--tp-accent));\n}\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-glyph] svg { color: inherit !important; }\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-title],\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-title] > span {\n  white-space: normal !important;\n  overflow: hidden !important;\n  text-overflow: clip !important;\n  display: -webkit-box !important;\n  -webkit-box-orient: vertical;\n  -webkit-line-clamp: 3;\n  word-break: break-word;\n}\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-title] {\n  font-family: var(--tp-mono);\n  font-size: 12.5px;\n  color: var(--ui-text-primary, inherit);\n}\nhtml[data-thread-polish] [data-tool-row] [aria-expanded=true] [data-slot=tool-title],\nhtml[data-thread-polish] [data-tool-row] [aria-expanded=true] [data-slot=tool-title] > span { -webkit-line-clamp: unset; display: block !important; }\nhtml[data-thread-polish] [data-tool-row] [data-slot=tool-duration] { color: var(--tp-text-dim); }\nhtml[data-thread-polish] [data-tool-row] [data-slot=disclosure-row-toggle] { max-width: 100% !important; align-items: center !important; }\nhtml[data-thread-polish] [data-slot=tool-entry-body] { padding: 8px 2px 4px !important; }\nhtml[data-thread-polish] [data-slot=tool-entry-body] code { font-family: var(--tp-mono); }\nhtml[data-thread-polish] [data-slot=tool-entry-body] > div,\nhtml[data-thread-polish] [data-slot=tool-detail] {\n  border-radius: 10px !important;\n  background: var(--ui-terminal-surface-background, color-mix(in srgb, #000 35%, transparent)) !important;\n}\nhtml[data-thread-polish] [data-slot=tool-detail] pre { max-height: 14rem !important; }\n\n/* worker card (Parallel Chat / delegate_task) */\nhtml[data-thread-polish] [data-delegate-card] > div {\n  border-radius: 14px !important;\n  border-left: 3px solid var(--tp-accent) !important;\n  background: var(--tp-pill-bg) !important;\n  padding: 8px 12px !important;\n}\n\n/* notices such as \"Subagent Task Completed\" */\nhtml[data-thread-polish] [data-slot=aui_system-message-root] > * {\n  border-radius: 12px;\n}\n\n/* ---------- phones ---------- */\n@media (max-width: 640px) {\n  html[data-thread-polish] [data-slot=aui_thread-content] {\n    --conversation-text-font-size: 16px;\n    padding-left: 16px !important;\n    padding-right: 16px !important;\n  }\n  html[data-thread-polish] [data-slot=aui_user-message-root] .composer-human-message { max-width: 85% !important; }\n}\n"
 const STORE = 'thread-polish.prefs'
-const DEFAULTS = { on: true, compact: false, openSteps: true }
+const DEFAULTS = { on: true, compact: false, openSteps: true, botColor: true }
 
 function load() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(STORE) || '{}') } } catch { return { ...DEFAULTS } }
@@ -33,11 +33,41 @@ function apply(p) {
     root.removeAttribute('data-tp-density')
   }
 }
+// ---- bubble in the bot's own colour (the same colour Hermes gives its avatar) ----
+function focusedProfile() {
+  try { const o = host.state.focusedSessionOwner?.get?.(); if (o?.profile) return o.profile } catch { /* older host */ }
+  try { return host.state.focusedSessionProfile?.get?.() || null } catch { return null }
+}
+function colorOf(profile) {
+  if (!profile || typeof profileColor !== 'function') return null
+  let c
+  try { c = profileColor(profile) } catch { return null }
+  if (c && typeof c === 'object') c = c.hex || c.color || c.base || c.value
+  return typeof c === 'string' && c.trim() ? c.trim() : null
+}
+function inkOn(color) {   // white or near-black text, whichever reads better on the bubble
+  const probe = document.createElement('span'); probe.style.color = color; document.body.appendChild(probe)
+  const m = getComputedStyle(probe).color.match(/[\d.]+/g); probe.remove()
+  if (!m) return '#fff'
+  const [r, g, b] = m.slice(0, 3).map(v => { v = +v / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? '#111' : '#fff'
+}
+let shownColor = null
+function applyBotColor() {
+  const p = prefsAtom.get(), root = document.documentElement
+  const color = p.on && p.botColor ? colorOf(focusedProfile()) : null
+  if (color === shownColor) return
+  shownColor = color
+  if (color) { root.style.setProperty('--tp-accent', color); root.style.setProperty('--tp-on-accent', inkOn(color)) }
+  else { root.style.removeProperty('--tp-accent'); root.style.removeProperty('--tp-on-accent') }
+}
+
 function setPrefs(patch) {
   const p = { ...prefsAtom.get(), ...patch }
   prefsAtom.set(p)
   try { localStorage.setItem(STORE, JSON.stringify(p)) } catch { /* private mode: this tab only */ }
   apply(p)
+  applyBotColor()
 }
 
 // "Show tool steps": open the newest turns' "Worked for …" fold once, the way a user click would, so the tool
@@ -81,6 +111,7 @@ function Settings() {
   return jsxs('div', { style: { display: 'flex', flexDirection: 'column' }, children: [
     jsx(Row, { label: 'Thread Polish', hint: 'Bubbles for your messages, roomier answers, tool calls as cards with their commands.', value: p.on, onChange: on => setPrefs({ on }) }),
     jsx(Row, { label: 'Show tool steps', hint: 'Open the newest turns’ “Worked for …” so you see each command.', value: p.openSteps, disabled: !p.on, onChange: openSteps => setPrefs({ openSteps }) }),
+    jsx(Row, { label: 'Bubble in the bot’s colour', hint: 'Your messages take the colour Hermes gives the bot you are chatting with.', value: p.botColor, disabled: !p.on, onChange: botColor => setPrefs({ botColor }) }),
     jsx(Row, { label: 'Compact text', hint: 'Slightly smaller text and spacing.', value: p.compact, disabled: !p.on, onChange: compact => setPrefs({ compact }) })
   ] })
 }
@@ -93,9 +124,13 @@ export default {
     const mo = new MutationObserver(schedule)
     mo.observe(document.body, { childList: true, subtree: true })
     schedule()
-    globalThis.hermesThreadPolish = Object.freeze({ version: VERSION, prefs: () => prefsAtom.get(), set: setPrefs })
+    applyBotColor()
+    const colorTimer = setInterval(applyBotColor, 1000)
+    globalThis.hermesThreadPolish = Object.freeze({ version: VERSION, prefs: () => prefsAtom.get(), set: setPrefs, color: () => ({ profile: focusedProfile(), color: shownColor }) })
     ctx.onDispose?.(() => {
       mo.disconnect()
+      clearInterval(colorTimer)
+      shownColor = '__off'; document.documentElement.style.removeProperty('--tp-accent'); document.documentElement.style.removeProperty('--tp-on-accent')
       clearTimeout(pending)
       apply({ on: false })
       delete globalThis.hermesThreadPolish

@@ -8,7 +8,8 @@ A cleaner chat thread for the Hermes web and desktop app. It's a desktop plugin 
 - **Every tool call is a card.** It shows the command or path it ran (`$ uname -a`), how long it took, and, when opened, the exit code and output.
 - **Show tool steps** opens the newest turns' "Worked for …" automatically, so you can see which tools ran without clicking.
 - **Copy, Fork and Retry** stay visible under each answer, which matters on phones because they have no hover.
-- It follows your theme and accent colour, light or dark, and adjusts its layout for phones.
+- **Bubble in the bot's colour:** your messages take the colour Hermes gives the bot you're chatting with (the colour in its avatar swatch). Text switches between white and black so it stays readable. Chats without a bot colour use your accent colour.
+- It follows your theme, light or dark, and adjusts its layout for phones.
 
 ![Answer](docs/images/answer-desktop.png)
 ![Tool cards](docs/images/tool-cards-desktop.png)
@@ -30,6 +31,7 @@ It only changes how the thread looks:
 |---|---|---|
 | Thread Polish | on | The whole skin |
 | Show tool steps | on | Opens the two newest "Worked for …" folds once; if you close one, it stays closed |
+| Bubble in the bot's colour | on | Bubble colour follows the bot's Hermes profile colour |
 | Compact text | off | Slightly smaller text and spacing |
 
 ![Settings](docs/images/settings.png)
