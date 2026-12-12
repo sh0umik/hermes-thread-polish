@@ -1,0 +1,10 @@
+name: thread-polish
+label: Thread Polish
+version: 0.1.0
+description: A cleaner chat thread. Your messages as right-aligned bubbles, roomier answers, and every tool call as a card showing the command it ran. Display only; switch it off in Settings > Thread Polish.
+author: sh0umik
+license: MIT
+homepage: https://github.com/sh0umik/hermes-thread-polish
+requires_hermes: ">=1.0.0"
+provides_tools: []
+provides_hooks: []
