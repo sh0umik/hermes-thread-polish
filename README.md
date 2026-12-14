@@ -5,15 +5,15 @@ A cleaner chat thread for the Hermes web and desktop app. It's a desktop plugin 
 - **Your messages** appear as right-aligned bubbles in your accent colour, with the time underneath.
 - **Answers** have no box, larger text with more line spacing, underlined links, and inline code shown as small chips.
 - **Thought** and **Worked for …** become rounded pills.
-- **Every tool call is a card.** It shows the command or path it ran (`$ uname -a`), how long it took, and, when opened, the exit code and output.
+- **Tool calls look like cards.** Hermes already records each command, its exit code and its output. This gives every call its own card in a monospace font, so a long turn is easier to scan.
 - **Show tool steps** opens the newest turns' "Worked for …" automatically, so you can see which tools ran without clicking.
 - **Copy, Fork and Retry** stay visible under each answer, which matters on phones because they have no hover.
 - **Bubble in the bot's colour:** your messages take the colour Hermes gives the bot you're chatting with (the colour in its avatar swatch). Text switches between white and black so it stays readable. Chats without a bot colour use your accent colour.
 - It follows your theme, light or dark, and adjusts its layout for phones.
 
-![Answer](docs/images/answer-desktop.png)
-![Tool cards](docs/images/tool-cards-desktop.png)
-![Phone](docs/images/phone.png)
+| Before | After |
+|---|---|
+| ![Stock Hermes thread](docs/images/before.png) | ![The same chat with Thread Polish](docs/images/after.png) |
 
 ## Safe to try
 
@@ -49,9 +49,11 @@ node --test tests/plugin.test.mjs       # every rule is scoped; the build is cur
 
 `skin.css` is plain CSS on the app's own theme variables (`--ui-blue`, `--ui-accent`, `--ui-text-*`, `--font-mono`, …). It targets the thread's stable `data-slot` / `data-tool-*` markers, such as `aui_user-message-root`, `aui_turn-work-summary`, `[data-tool-row]` and `tool-title`.
 
-## Limits (v0.1)
+## Limits (v0.2)
 
 - **Missing message header.** There is no avatar and name row on each answer, because the app doesn't render one that CSS could restyle.
+- **Failed tool calls look like the others.** I haven't found a marker for them yet.
+- **Phone widths are only tested in a desktop browser**, not on a real phone.
 - **Composer and app header unchanged.** Only the thread is restyled.
 - **Unknown future markers.** If a future Hermes renames these markers, the parts tied to them simply stop applying; nothing breaks.
 
